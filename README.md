@@ -2,6 +2,8 @@
 
 **See your voice agent's latency-vs-cutoff tradeoff, find the conversations where it talks over people, and dial in the endpointing policy.**
 
+**[Try the interactive TurnTune test](https://turntune.kzahiri.workers.dev/?src=turntune)** · Change the pause in a scheduling call, compare three silence timers and download 40 free scripts for your own voice agent. [Request a workflow review](https://turntune.kzahiri.workers.dev/?src=turntune#pilot).
+
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
 [![CI](https://github.com/Kayvan-Zahiri/turntune/actions/workflows/ci.yml/badge.svg)](https://github.com/Kayvan-Zahiri/turntune/actions/workflows/ci.yml)
