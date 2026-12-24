@@ -28,10 +28,10 @@ jobs:
             items=[t for t in data if 'pull_request' not in t] if github else data['topic_list']['topics']
             rows=[dict(id=t['number' if github else 'id'],title=t['title'][:220]) for t in items[:80]]
             payload=json.dumps(dict(name=name,rows=rows)).encode()
-            req=http.Request('https://turntune-ops.kzahiri.workers.dev/topics',data=payload,headers={'Content-Type':'application/json','Authorization':'Bearer '+os.environ['FEED_KEY']})
+            req=http.Request('https://turntune-ops.kzahiri.workers.dev/topics',data=payload,headers={'User-Agent':'TurnTune public topic monitor','Content-Type':'application/json','Authorization':'Bearer '+os.environ['FEED_KEY']})
             with http.urlopen(req,timeout=20) as f:
              if f.read()!=b'ok':raise ValueError('receipt')
             print(name,len(rows),'accepted')
            except Exception as ex:
-            print(name,type(ex).__name__,getattr(ex,'code',''));failed.append(name)
+            print(name,getattr(ex,'url',''),type(ex).__name__,getattr(ex,'code',''));failed.append(name)
           if failed:raise SystemExit('Failed feeds: '+', '.join(failed))
